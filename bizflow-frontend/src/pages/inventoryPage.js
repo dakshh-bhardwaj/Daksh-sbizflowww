@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../styles/inventory.css";
+import "../styles/Dashboard.css";
+import Sidebar from "./Sidebar";
 
 function InventoryPage() {
   const [skuItems, setSkuItems] = useState([]);
@@ -45,11 +47,11 @@ function InventoryPage() {
       setIsLoading(true);
       try {
         // Send update request to backend
-        await axios.put(`http://localhost:5000/api/sku-items/${itemToUpdate.id}`, { 
-          quantity: updatedQuantity, 
-          price: updatedPrice 
+        await axios.put(`http://localhost:5000/api/sku-items/${itemToUpdate.id}`, {
+          quantity: updatedQuantity,
+          price: updatedPrice
         });
-        
+
         // Fetch updated data after successful update
         fetchSkuItems();
         alert("Item updated successfully!");
@@ -66,80 +68,85 @@ function InventoryPage() {
   };
 
   return (
-    <div className="inventory-container">
-      <h1>Inventory Management</h1>
+    <div className="dashboard-container">
+      <Sidebar />
+      <main className="main-content">
+        <div className="inventory-container">
+          <h1>Inventory Management</h1>
 
-      <form className="inventory-form" onSubmit={handleUpdateItem}>
-        <div className="form-group">
-          <label htmlFor="itemSelect">Select Item:</label>
-          <select
-            id="itemSelect"
-            value={selectedItem}
-            onChange={handleItemSelect}
-          >
-            <option value="">--Select Item--</option>
-            {skuItems.map((item) => (
-              <option key={item.id} value={item.name}>
-                {item.name} (Qty: {item.quantity}, ₹{item.price})
-              </option>
-            ))}
-          </select>
+          <form className="inventory-form" onSubmit={handleUpdateItem}>
+            <div className="form-group">
+              <label htmlFor="itemSelect">Select Item:</label>
+              <select
+                id="itemSelect"
+                value={selectedItem}
+                onChange={handleItemSelect}
+              >
+                <option value="">--Select Item--</option>
+                {skuItems.map((item) => (
+                  <option key={item.id} value={item.name}>
+                    {item.name} (Qty: {item.quantity}, ₹{item.price})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedItem && (
+              <>
+                <div className="form-group">
+                  <label htmlFor="updatedQuantity">Update Quantity:</label>
+                  <input
+                    type="number"
+                    id="updatedQuantity"
+                    value={updatedQuantity}
+                    onChange={(e) => setUpdatedQuantity(e.target.value)}
+                    placeholder="Enter updated quantity"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="updatedPrice">Update Price (₹):</label>
+                  <input
+                    type="number"
+                    id="updatedPrice"
+                    value={updatedPrice}
+                    onChange={(e) => setUpdatedPrice(e.target.value)}
+                    placeholder="Enter updated price"
+                  />
+                </div>
+              </>
+            )}
+
+            <button type="submit" className="update-button" disabled={isLoading}>
+              {isLoading ? "Updating..." : "Update Item"}
+            </button>
+          </form>
+
+          <h2>SKU List</h2>
+          {skuItems.length > 0 ? (
+            <table className="sku-table">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th>Quantity</th>
+                  <th>Price (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {skuItems.map((item) => (
+                  <tr key={item.id}>
+                    <td>{item.name}</td>
+                    <td>{item.quantity}</td>
+                    <td>₹{item.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>No items in inventory.</p>
+          )}
         </div>
-
-        {selectedItem && (
-          <>
-            <div className="form-group">
-              <label htmlFor="updatedQuantity">Update Quantity:</label>
-              <input
-                type="number"
-                id="updatedQuantity"
-                value={updatedQuantity}
-                onChange={(e) => setUpdatedQuantity(e.target.value)}
-                placeholder="Enter updated quantity"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="updatedPrice">Update Price (₹):</label>
-              <input
-                type="number"
-                id="updatedPrice"
-                value={updatedPrice}
-                onChange={(e) => setUpdatedPrice(e.target.value)}
-                placeholder="Enter updated price"
-              />
-            </div>
-          </>
-        )}
-
-        <button type="submit" className="update-button" disabled={isLoading}>
-          {isLoading ? "Updating..." : "Update Item"}
-        </button>
-      </form>
-
-      <h2>SKU List</h2>
-      {skuItems.length > 0 ? (
-        <table className="sku-table">
-          <thead>
-            <tr>
-              <th>Item Name</th>
-              <th>Quantity</th>
-              <th>Price (₹)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {skuItems.map((item) => (
-              <tr key={item.id}>
-                <td>{item.name}</td>
-                <td>{item.quantity}</td>
-                <td>₹{item.price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <p>No items in inventory.</p>
-      )}
+      </main>
     </div>
   );
 }

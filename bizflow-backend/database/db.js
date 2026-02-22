@@ -4,7 +4,7 @@ const mysql = require('mysql2');
 const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',         // Default MySQL user
-  password: '',         // Password for MySQL (update if required)
+  password: '0001',         // Password for MySQL (update if required)
   database: 'bizflow',  // The database you created
 });
 

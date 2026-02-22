@@ -1,104 +1,93 @@
-/* src/styles/Notification.css */
+/* ================================
+   Notification Page
+   Advanced Dark Tech Interface
+   ================================ */
 
-body {
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    background-color: #1a1a2e;
-    color: #ffffff;
-  }
-  
-  .dashboard-container {
-    display: flex;
-    height: 100vh;
-  }
-  
-  /* Sidebar */
-  .sidebar {
-    width: 250px;
-    background-color: #16213e;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-  }
-  
-  .sidebar-header {
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 30px;
-    color: #00d4ff;
-  }
-  
-  .sidebar-menu {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .sidebar-menu li {
-    margin: 20px 0;
-  }
-  
-  .sidebar-link {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: #ffffff;
-    font-size: 1.2rem;
-    transition: color 0.3s ease;
-  }
-  
-  .sidebar-link:hover {
-    color: #00d4ff;
-  }
-  
-  .sidebar-link i {
-    margin-right: 10px;
-    font-size: 1.5rem;
-  }
-  
-  /* Main Content */
-  .main-content {
-    flex: 1;
-    padding: 20px;
-  }
-  
-  /* Notification Section */
-  .notification-section {
-    background-color: #16213e;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-  }
-  
-  .notification-section h1 {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    color: #00d4ff;
-  }
-  
-  .notification-list {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .notification-item {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    border-radius: 8px;
-    margin-bottom: 15px;
-    padding: 15px;
-    color: #ffffff;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-  }
-  
-  .notification-item p {
-    margin: 0;
-    font-size: 1.1rem;
-  }
-  
-  .notification-time {
-    display: block;
-    font-size: 0.9rem;
-    color: #dcdcdc;
-    margin-top: 5px;
-  }
-  
+.notification-section {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.notification-section h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #fff, var(--accent-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.notification-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.notification-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.notification-item:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.notification-item:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.notification-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.notification-item:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-md);
+}
+
+.notification-item:hover::before {
+  opacity: 1;
+}
+
+.notification-item p {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.notification-item p strong {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.notification-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-left: 16px;
+}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import "../styles/Dashboard.css";
 import "../styles/SupplierPortal.css";
+import Sidebar from "./Sidebar";
 
 // Utility function to format dates to month-year format
 const formatMonthYear = (date) => {
@@ -10,17 +10,16 @@ const formatMonthYear = (date) => {
 };
 
 const SupplierPortalPage = () => {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [statuses, setStatuses] = useState({
-    SUP129: {lastOrder: "2024-12-01" },
-    SUP128: {lastOrder: "2024-11-28" },
-    SUP127: {lastOrder: "2024-12-05" },
-    SUP126: {lastOrder: "2024-12-03" },
-    SUP125: {lastOrder: "2024-11-11" },
-    SUP124: {lastOrder: "2024-11-12" },
-    SUP123: {lastOrder: "2024-10-10" },
-    SUP122: {lastOrder: "2024-10-05" }
+    SUP129: { lastOrder: "2024-12-01" },
+    SUP128: { lastOrder: "2024-11-28" },
+    SUP127: { lastOrder: "2024-12-05" },
+    SUP126: { lastOrder: "2024-12-03" },
+    SUP125: { lastOrder: "2024-11-11" },
+    SUP124: { lastOrder: "2024-11-12" },
+    SUP123: { lastOrder: "2024-10-10" },
+    SUP122: { lastOrder: "2024-10-05" }
   });
 
   const handleStatusChange = (supplierId, newStatus) => {
@@ -31,11 +30,6 @@ const SupplierPortalPage = () => {
         status: newStatus,
       },
     }));
-  };
-
-  const handleLogout = () => {
-    window.alert("You have successfully logged out.");
-    navigate("/login");
   };
 
   useEffect(() => {
@@ -57,39 +51,7 @@ const SupplierPortalPage = () => {
 
   return (
     <div className="dashboard-container">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <span className="logo">BizFlow</span>
-        </div>
-        <ul className="sidebar-menu">
-          <li>
-            <Link to="/dashboard" className="sidebar-link">
-              <i className="fas fa-home"></i> Dashboard
-            </Link>
-          </li>
-          <li>
-            <Link to="/inventory" className="sidebar-link">
-              <i className="fas fa-box"></i> Inventory
-            </Link>
-          </li>
-          <li>
-            <Link to="/transactions" className="sidebar-link">
-              <i className="fas fa-exchange-alt"></i> Transactions
-            </Link>
-          </li>
-          <li>
-            <Link to="/supplier-portal" className="sidebar-link active">
-              <i className="fas fa-truck"></i> Supplier Portal
-            </Link>
-          </li>
-          <li>
-            <button className="logout-btn" onClick={handleLogout}>
-              <i className="fas fa-sign-out-alt"></i> Logout
-            </button>
-          </li>
-        </ul>
-      </aside>
+      <Sidebar />
 
       {/* Main Content */}
       <main className="main-content">

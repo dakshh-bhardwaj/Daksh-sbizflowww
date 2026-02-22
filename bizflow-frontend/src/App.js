@@ -14,6 +14,7 @@ import BillCreation from './pages/BillCreation';
 import SupplierPortalPage from './pages/SupplierPortalPage';
 import SalesPrediction from './pages/Prediction';
 import UPIPaymentPage from './pages/UpiPayment';
+import Chatbot from './pages/Chatbot';
 function App() {
   return (
     <Router>
@@ -26,12 +27,14 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/inventory" element={<InventoryPage />} />
-          <Route path="/transactions" element={<TransactionPage/>} />
+          <Route path="/transactions" element={<TransactionPage />} />
           <Route path="/data-visual" element={<DataVisualPage />} />
           <Route path="/notifications" element={<NotificationPage />} />
           <Route path="/supplier-portal" element={<SupplierPortalPage />} />
           <Route path="/upi-payment" element={<UPIPaymentPage />} />
         </Routes>
+        {/* Real-time Chatbot Widget - appears on all pages */}
+        <Chatbot />
       </div>
     </Router>
   );

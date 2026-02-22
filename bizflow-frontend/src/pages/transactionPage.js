@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../styles/transaction.css";
+import "../styles/Dashboard.css";
 import { useNavigate } from "react-router-dom";
+import Sidebar from "./Sidebar";
 
 function TransactionPage() {
   const [skuItems, setSkuItems] = useState([]);
@@ -130,78 +132,83 @@ function TransactionPage() {
   if (error) return <div className="error-message">{error}</div>;
 
   return (
-    <div className="transaction-container">
-      <header className="header">
-        <h1>📊 Manage Transactions</h1>
-      </header>
+    <div className="dashboard-container">
+      <Sidebar />
+      <main className="main-content">
+        <div className="transaction-container">
+          <header className="header">
+            <h1>📊 Manage Transactions</h1>
+          </header>
 
-      <form className="transaction-form" onSubmit={handleTransactionSubmit}>
-        <div className="form-group">
-          <label htmlFor="itemSelect">Select Item Sold:</label>
-          <select id="itemSelect" value={selectedItem} onChange={handleItemSelect}>
-            <option value="">--Select Item--</option>
-            {skuItems.map((item) => (
-              <option key={item.id} value={item.name}>
-                {item.name} (₹{item.price})
-              </option>
-            ))}
-          </select>
+          <form className="transaction-form" onSubmit={handleTransactionSubmit}>
+            <div className="form-group">
+              <label htmlFor="itemSelect">Select Item Sold:</label>
+              <select id="itemSelect" value={selectedItem} onChange={handleItemSelect}>
+                <option value="">--Select Item--</option>
+                {skuItems.map((item) => (
+                  <option key={item.id} value={item.name}>
+                    {item.name} (₹{item.price})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="quantitySold">Enter Quantity Sold:</label>
+              <input
+                type="number"
+                id="quantitySold"
+                value={quantitySold}
+                onChange={handleQuantityChange}
+                placeholder="Enter quantity"
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Amount Credited: <strong>₹{amountCredited}</strong></label>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="paymentOption">Payment Method:</label>
+              <select id="paymentOption" value={paymentOption} onChange={handlePaymentOptionChange}>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+              </select>
+            </div>
+
+            <button type="submit" className="submit-button">
+              Submit Transaction
+            </button>
+          </form>
+
+          <h2>Transaction History</h2>
+          {Object.keys(groupedTransactions).map((month) => (
+            <div key={month} className="transaction-month">
+              <h3>{month}</h3>
+              <table className="transactions-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {groupedTransactions[month].map((transaction, index) => (
+                    <tr key={index}>
+                      <td>{transaction.item_name || "N/A"}</td>
+                      <td>{transaction.quantity || "N/A"}</td>
+                      <td>{formatDate(transaction.date)}</td>
+                      <td>₹{transaction.amount || 0}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
         </div>
-
-        <div className="form-group">
-          <label htmlFor="quantitySold">Enter Quantity Sold:</label>
-          <input
-            type="number"
-            id="quantitySold"
-            value={quantitySold}
-            onChange={handleQuantityChange}
-            placeholder="Enter quantity"
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Amount Credited: <strong>₹{amountCredited}</strong></label>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="paymentOption">Payment Method:</label>
-          <select id="paymentOption" value={paymentOption} onChange={handlePaymentOptionChange}>
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-          </select>
-        </div>
-
-        <button type="submit" className="submit-button">
-          Submit Transaction
-        </button>
-      </form>
-
-      <h2>Transaction History</h2>
-      {Object.keys(groupedTransactions).map((month) => (
-        <div key={month} className="transaction-month">
-          <h3>{month}</h3>
-          <table className="transactions-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Quantity</th>
-                <th>Date</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              {groupedTransactions[month].map((transaction, index) => (
-                <tr key={index}>
-                  <td>{transaction.item_name || "N/A"}</td>
-                  <td>{transaction.quantity || "N/A"}</td>
-                  <td>{formatDate(transaction.date)}</td>
-                  <td>₹{transaction.amount || 0}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
+      </main>
     </div>
   );
 }

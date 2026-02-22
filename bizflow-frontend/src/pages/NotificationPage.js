@@ -1,49 +1,13 @@
 // src/pages/NotificationPage.js
 import React from "react";
-import { Link } from "react-router-dom";
 import "../styles/Notification.css";
+import "../styles/Dashboard.css";
+import Sidebar from "./Sidebar";
 
 const NotificationPage = () => {
   return (
     <div className="dashboard-container">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <span className="logo">BizFlow</span>
-        </div>
-        <ul className="sidebar-menu">
-          <li>
-            <Link to="/dashboard" className="sidebar-link">
-              <i className="fas fa-home"></i> Dashboard
-            </Link>
-          </li>
-          <li>
-            <Link to="/inventory" className="sidebar-link">
-              <i className="fas fa-box"></i> Inventory
-            </Link>
-          </li>
-          <li>
-            <Link to="/transactions" className="sidebar-link">
-              <i className="fas fa-exchange-alt"></i> Transactions
-            </Link>
-          </li>
-          <li>
-            <Link to="/data-visual" className="sidebar-link">
-              <i className="fas fa-chart-line"></i> Data Visualization
-            </Link>
-          </li>
-          <li>
-            <Link to="/notifications" className="sidebar-link">
-              <i className="fas fa-bell"></i> Notifications
-            </Link>
-          </li>
-          <li>
-            <Link to="/logout" className="sidebar-link">
-              <i className="fas fa-sign-out-alt"></i> Logout
-            </Link>
-          </li>
-        </ul>
-      </aside>
+      <Sidebar />
 
       {/* Main Content */}
       <main className="main-content">

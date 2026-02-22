@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import '../styles/BillCreation.css'; // Import the CSS file
+import '../styles/BillCreation.css';
+import '../styles/Dashboard.css';
+import Sidebar from './Sidebar';
 
 const BillCreation = () => {
     const [customerName, setCustomerName] = useState('');
     const [items, setItems] = useState([{ name: '', price: '', quantity: '' }]);
     const [total, setTotal] = useState(0);
-    const [skuItems, setSkuItems] = useState([]); // Store SKU items
-    const [isLoading, setIsLoading] = useState(true); // Loading state for SKU items
-    const [previousBills, setPreviousBills] = useState([]); // Store previously created bills
+    const [skuItems, setSkuItems] = useState([]);
+    // eslint-disable-next-line no-unused-vars
+    const [isLoading, setIsLoading] = useState(true);
+    const [previousBills, setPreviousBills] = useState([]);
 
     // Fetch SKU items from the backend
     const fetchSkuItems = async () => {
@@ -25,7 +28,7 @@ const BillCreation = () => {
     const fetchPreviousBills = async () => {
         try {
             const response = await axios.get('http://localhost:5000/api/bills');
-            setPreviousBills(response.data); // Assuming response.data is an array of bills with URLs
+            setPreviousBills(response.data);
         } catch (error) {
             console.error('Error fetching previous bills:', error);
         }
@@ -33,7 +36,7 @@ const BillCreation = () => {
 
     useEffect(() => {
         fetchSkuItems();
-        fetchPreviousBills(); // Fetch previously created bills when component loads
+        fetchPreviousBills();
     }, []);
 
     const handleAddItem = () => {
@@ -90,7 +93,7 @@ const BillCreation = () => {
 
             // Alert the user and redirect to the bill
             alert('Bill created successfully!');
-            window.location.href = `http://localhost:5000${url}`; // Redirect to the bill
+            window.location.href = `http://localhost:5000${url}`;
         } catch (error) {
             console.error(error);
             alert('Error creating the bill');
@@ -98,62 +101,67 @@ const BillCreation = () => {
     };
 
     return (
-        <div className="bill-creation-container">
-            <h1>Bill Creation</h1>
-            <label>
-                Customer Name:
-                <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Enter customer name"
-                />
-            </label>
-            <h2>Items</h2>
-            {items.map((item, index) => (
-                <div className="item-row" key={index}>
-                    <select
-                        value={item.name}
-                        onChange={(e) => handleItemSelect(index, e.target.value)}
-                    >
-                        <option value="">--Select Item--</option>
-                        {skuItems.map((skuItem) => (
-                            <option key={skuItem.id} value={skuItem.name}>
-                                {skuItem.name} (₹{skuItem.price})
-                            </option>
-                        ))}
-                    </select>
-                    <input
-                        type="number"
-                        placeholder="Quantity"
-                        value={item.quantity}
-                        onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
-                    />
-                    <button onClick={() => handleRemoveItem(index)}>Remove</button>
-                </div>
-            ))}
-            <button className="add-item-button" onClick={handleAddItem}>
-                Add Item
-            </button>
-            <h2>Total: ₹{total}</h2>
-            <button className="submit-button" onClick={handleSubmit}>
-                Create Bill
-            </button>
-
-            <h2>Previously Created Bills</h2>
-            {previousBills.length === 0 ? (
-                <p>No previous bills found.</p>
-            ) : (
-                <ul>
-                    {previousBills.map((bill) => (
-                        <li key={bill.id}>
-                            <a href={`http://localhost:5000${bill.url}`} target="_blank" rel="noopener noreferrer">
-                                View Bill {bill.id}
-                            </a>
-                        </li>
+        <div className="dashboard-container">
+            <Sidebar />
+            <main className="main-content">
+                <div className="bill-creation-container">
+                    <h1>Bill Creation</h1>
+                    <label>
+                        Customer Name:
+                        <input
+                            type="text"
+                            value={customerName}
+                            onChange={(e) => setCustomerName(e.target.value)}
+                            placeholder="Enter customer name"
+                        />
+                    </label>
+                    <h2>Items</h2>
+                    {items.map((item, index) => (
+                        <div className="item-row" key={index}>
+                            <select
+                                value={item.name}
+                                onChange={(e) => handleItemSelect(index, e.target.value)}
+                            >
+                                <option value="">--Select Item--</option>
+                                {skuItems.map((skuItem) => (
+                                    <option key={skuItem.id} value={skuItem.name}>
+                                        {skuItem.name} (₹{skuItem.price})
+                                    </option>
+                                ))}
+                            </select>
+                            <input
+                                type="number"
+                                placeholder="Quantity"
+                                value={item.quantity}
+                                onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
+                            />
+                            <button onClick={() => handleRemoveItem(index)}>Remove</button>
+                        </div>
                     ))}
-                </ul>
-            )}
+                    <button className="add-item-button" onClick={handleAddItem}>
+                        Add Item
+                    </button>
+                    <h2>Total: ₹{total}</h2>
+                    <button className="submit-button" onClick={handleSubmit}>
+                        Create Bill
+                    </button>
+
+                    <h2>Previously Created Bills</h2>
+                    {previousBills.length === 0 ? (
+                        <p>No previous bills found.</p>
+                    ) : (
+                        <ul>
+                            {previousBills.map((bill) => (
+                                <li key={bill.id}>
+                                    <a href={`http://localhost:5000${bill.url}`} target="_blank" rel="noopener noreferrer">
+                                        View Bill {bill.id}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </main>
         </div>
     );
 };

@@ -291,31 +291,158 @@ app.get('/api/sales-trends', async (req, res) => {
 //Backend API for low stock items
 app.get('/api/low-stock-items', (req, res) => {
   try {
-      // SQL query to fetch items with low stock (quantity < 10)
-      const query = `
+    // SQL query to fetch items with low stock (quantity < 10)
+    const query = `
           SELECT name, quantity
           FROM sku_items
           WHERE quantity < 10
           ORDER BY quantity ASC;
       `;
 
-      console.log('Executing SQL query for low-stock items:', query); // Log the query
+    console.log('Executing SQL query for low-stock items:', query); // Log the query
 
-      // Execute the query
-      db.query(query, (err, results) => {
-          if (err) {
-              console.error('Error executing low-stock items query:', err); // Log any query errors
-              return res.status(500).json({ error: 'Error fetching low-stock items' });
-          }
+    // Execute the query
+    db.query(query, (err, results) => {
+      if (err) {
+        console.error('Error executing low-stock items query:', err); // Log any query errors
+        return res.status(500).json({ error: 'Error fetching low-stock items' });
+      }
 
-          console.log('Low-stock items query result:', results); // Log the results
-          res.status(200).json(results); // Respond with the results
-      });
+      console.log('Low-stock items query result:', results); // Log the results
+      res.status(200).json(results); // Respond with the results
+    });
   } catch (error) {
-      console.error('Unexpected error fetching low-stock items:', error); // Log unexpected errors
-      res.status(500).json({ error: 'Unexpected error fetching low-stock items' });
+    console.error('Unexpected error fetching low-stock items:', error); // Log unexpected errors
+    res.status(500).json({ error: 'Unexpected error fetching low-stock items' });
+  }
+});
+
+
+// ================================
+// LIVE BUSINESS NEWS API
+// ================================
+const https = require('https');
+const xml2js = require('xml2js');
+
+// Cache for news (5 min TTL)
+let newsCache = { data: null, timestamp: 0 };
+const NEWS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
+function fetchRSS(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => resolve(data));
+      res.on('error', reject);
+    }).on('error', reject);
+  });
+}
+
+app.get('/api/news', async (req, res) => {
+  try {
+    // Return cache if fresh
+    if (newsCache.data && (Date.now() - newsCache.timestamp) < NEWS_CACHE_TTL) {
+      return res.json(newsCache.data);
+    }
+
+    // Fetch Google News RSS - Business section
+    const rssUrl = 'https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pKVGlnQVAB?hl=en-IN&gl=IN&ceid=IN:en';
+    const xml = await fetchRSS(rssUrl);
+
+    // Parse XML
+    const parser = new xml2js.Parser({ explicitArray: false });
+    const result = await parser.parseStringPromise(xml);
+
+    const items = result.rss.channel.item;
+    const newsItems = (Array.isArray(items) ? items : [items]).slice(0, 15).map((item) => ({
+      title: item.title || '',
+      link: item.link || '',
+      pubDate: item.pubDate || '',
+      source: item.source ? (item.source._ || item.source) : 'Google News',
+    }));
+
+    // Update cache
+    newsCache = { data: newsItems, timestamp: Date.now() };
+
+    res.json(newsItems);
+  } catch (error) {
+    console.error('Error fetching news:', error);
+    // Return stale cache if available
+    if (newsCache.data) {
+      return res.json(newsCache.data);
+    }
+    res.status(500).json({ error: 'Failed to fetch news' });
+  }
+});
+
+
+// ================================
+// ANALYTICS / CHARTS DATA API
+// ================================
+app.get('/api/analytics', async (req, res) => {
+  try {
+    // Monthly revenue trend
+    const [monthlyRevenue] = await db.promise().query(`
+      SELECT 
+        DATE_FORMAT(date, '%Y-%m') as month,
+        SUM(amount) as revenue,
+        COUNT(*) as transaction_count,
+        SUM(quantity) as units_sold
+      FROM transactions 
+      GROUP BY DATE_FORMAT(date, '%Y-%m')
+      ORDER BY month ASC
+    `);
+
+    // Top selling items
+    const [topItems] = await db.promise().query(`
+      SELECT item_name, SUM(quantity) as total_qty, SUM(amount) as total_revenue
+      FROM transactions 
+      GROUP BY item_name 
+      ORDER BY total_qty DESC 
+      LIMIT 8
+    `);
+
+    // Inventory levels
+    const [inventory] = await db.promise().query(`
+      SELECT name, quantity, price, (quantity * price) as stock_value
+      FROM sku_items 
+      ORDER BY quantity ASC
+    `);
+
+    // Revenue by item (for pie/doughnut chart)
+    const [revenueByItem] = await db.promise().query(`
+      SELECT item_name, SUM(amount) as revenue
+      FROM transactions 
+      GROUP BY item_name 
+      ORDER BY revenue DESC 
+      LIMIT 6
+    `);
+
+    // Summary stats
+    const [totalRevenue] = await db.promise().query('SELECT SUM(amount) as total FROM transactions');
+    const [totalItems] = await db.promise().query('SELECT COUNT(*) as count FROM sku_items');
+    const [lowStock] = await db.promise().query('SELECT COUNT(*) as count FROM sku_items WHERE quantity < 10');
+    const [totalTransactions] = await db.promise().query('SELECT COUNT(*) as count FROM transactions');
+
+    res.json({
+      monthlyRevenue,
+      topItems,
+      inventory,
+      revenueByItem,
+      summary: {
+        totalRevenue: totalRevenue[0]?.total || 0,
+        totalItems: totalItems[0]?.count || 0,
+        lowStockCount: lowStock[0]?.count || 0,
+        totalTransactions: totalTransactions[0]?.count || 0,
+      }
+    });
+  } catch (error) {
+    console.error('Error fetching analytics:', error);
+    res.status(500).json({ error: 'Failed to fetch analytics data' });
   }
 });
 
 
 module.exports = app;
+

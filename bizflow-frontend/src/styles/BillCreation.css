@@ -1,156 +1,188 @@
-/* Apply a dark theme to the entire page */
-body {
-    background-color: #121212;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
+/* ================================
+   Bill Creation Page
+   Advanced Dark Tech Interface
+   ================================ */
 
-/* Main container */
 .bill-creation-container {
-    width: 80%;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #1f1f1f;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 0.5s ease forwards;
 }
 
-/* Heading for the Bill Creation section */
 .bill-creation-container h1 {
-    font-size: 2.5rem;
-    color: #f0f0f0;
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-/* Heading for smaller sections */
-.bill-creation-container h2 {
     font-size: 1.8rem;
-    color: #f0f0f0;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #444;
-    padding-bottom: 10px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff, var(--accent-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-/* Form labels */
-.bill-creation-container label {
+.bill-creation-container h2 {
     font-size: 1.2rem;
-    margin-bottom: 10px;
-    display: block;
+    font-weight: 700;
+    margin: 20px 0 12px;
+    color: var(--text-primary);
 }
 
-/* Form input fields */
-.bill-creation-container input[type="text"],
-.bill-creation-container input[type="number"],
-.bill-creation-container select {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0 20px;
-    background-color: #333;
-    color: #f0f0f0;
-    border: 1px solid #444;
-    border-radius: 4px;
-    font-size: 1rem;
+.bill-creation-container label {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.bill-creation-container input[type="text"]:focus,
-.bill-creation-container input[type="number"]:focus,
-.bill-creation-container select:focus {
+.bill-creation-container>label>input,
+.bill-creation-container input[type="text"] {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    transition: all var(--transition-fast);
     outline: none;
-    border-color: #6200ea;
+    width: 100%;
 }
 
-/* Buttons for Add Item and Submit */
-.bill-creation-container button {
-    background-color: #6200ea;
-    color: #ffffff;
-    border: none;
-    padding: 12px 25px;
-    font-size: 1rem;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: background-color 0.3s ease;
+.bill-creation-container input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
 }
 
-.bill-creation-container button:hover {
-    background-color: #3700b3;
-}
-
-/* Add Item button */
-.add-item-button {
-    background-color: #03dac5;
-    color: #000;
-}
-
-.add-item-button:hover {
-    background-color: #018786;
-}
-
-/* Item row (for each item input) */
+/* Item Row */
 .item-row {
     display: flex;
-    justify-content: space-between;
+    gap: 12px;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+.item-row:hover {
+    border-color: var(--glass-border-hover);
 }
 
 .item-row select,
-.item-row input[type="number"] {
-    width: 48%;
+.item-row input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-family: 'Inter', sans-serif;
+    transition: all var(--transition-fast);
+    outline: none;
+    flex: 1;
 }
 
-/* Submit button styling */
-.submit-button {
-    width: 100%;
-    padding: 15px;
-    background-color: #6200ea;
-    color: white;
-    font-size: 1.2rem;
+.item-row select:focus,
+.item-row input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+}
+
+.item-row button {
+    background: transparent;
+    border: 1px solid rgba(255, 71, 87, 0.2);
+    color: var(--danger);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+}
+
+.item-row button:hover {
+    background: rgba(255, 71, 87, 0.08);
+    border-color: rgba(255, 71, 87, 0.4);
+}
+
+.add-item-button {
+    background: transparent;
+    border: 1px dashed var(--border-default);
+    color: var(--accent-primary);
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 16px;
+}
+
+.add-item-button:hover {
+    border-color: var(--accent-primary);
+    background: rgba(0, 212, 255, 0.04);
+}
+
+.bill-creation-container>.submit-button {
+    background: var(--accent-gradient);
+    color: #fff;
     border: none;
-    border-radius: 5px;
-    margin-top: 20px;
+    border-radius: var(--radius-sm);
+    padding: 12px 32px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+    margin-bottom: 24px;
 }
 
-.submit-button:hover {
-    background-color: #3700b3;
+.bill-creation-container>.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 212, 255, 0.35);
 }
 
-/* Section for previously created bills */
-.previous-bills-section {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 2px solid #444;
-}
-
-/* List for previous bills */
-.previous-bills-section ul {
-    list-style-type: none;
+/* Previous Bills List */
+.bill-creation-container ul {
+    list-style: none;
     padding: 0;
 }
 
-.previous-bills-section li {
-    background-color: #333;
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 4px;
+.bill-creation-container ul li {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    transition: all var(--transition-fast);
 }
 
-.previous-bills-section a {
-    color: #6200ea;
-    font-size: 1.1rem;
+.bill-creation-container ul li:hover {
+    border-color: var(--glass-border-hover);
+    background: var(--bg-elevated);
+}
+
+.bill-creation-container ul li a {
+    color: var(--accent-primary);
     text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-.previous-bills-section a:hover {
+.bill-creation-container ul li a:hover {
     text-decoration: underline;
 }
 
-/* No bills found message */
-.previous-bills-section p {
-    color: #bbbbbb;
-    font-size: 1.1rem;
+.bill-creation-container p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }

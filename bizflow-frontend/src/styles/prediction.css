@@ -1,107 +1,87 @@
-/* General styling for the container */
+/* ================================
+   Sales Prediction Page
+   Advanced Dark Tech Interface
+   ================================ */
+
 .sales-prediction-container {
-    font-family: 'Arial', sans-serif;
-    margin: 20px auto;
-    padding: 20px;
-    max-width: 1000px; /* Increased width */
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.7); /* Dark transparent background */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    color: #fff; /* Light text for better visibility on dark background */
+    animation: fadeInUp 0.5s ease forwards;
 }
 
-/* Section titles */
 .sales-prediction-container h2 {
-    font-size: 28px;
-    text-align: center;
-    margin-bottom: 20px;
-    color: #ffcc00; /* Changed to yellow for contrast */
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 28px;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff, var(--accent-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .sales-prediction-container h3 {
-    font-size: 22px;
-    margin-bottom: 10px;
-    color: #ff5722; /* Deep orange */
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent-primary);
 }
 
-/* Error message styling */
-.sales-prediction-container p {
-    font-size: 16px;
-    color: #ddd; /* Light gray text for readability */
-    text-align: center;
+.sales-prediction-container section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all var(--transition-normal);
+    animation: fadeInUp 0.4s ease forwards;
 }
 
-.sales-prediction-container p.error {
-    color: #ff4d4d;
-    font-weight: bold;
+.sales-prediction-container section:nth-child(2) {
+    animation-delay: 0.1s;
 }
 
-/* Lists for data display */
+.sales-prediction-container section:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.sales-prediction-container section:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.sales-prediction-container section:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.sales-prediction-container section:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glow);
+}
+
 .sales-prediction-container ul {
     list-style: none;
     padding: 0;
 }
 
-.sales-prediction-container ul li {
-    font-size: 16px;
-    margin-bottom: 8px;
-    padding: 10px;
-    background-color: #333; /* Darker background for list items */
-    color: #fff; /* Light text for list items */
-    border: 1px solid #444; /* Darker border for contrast */
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+.sales-prediction-container li {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
+    border-radius: var(--radius-sm);
 }
 
-/* Hover effect for list items */
-.sales-prediction-container ul li:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+.sales-prediction-container li:last-child {
+    border-bottom: none;
 }
 
-/* Alternate background for better readability */
-.sales-prediction-container ul li:nth-child(odd) {
-    background-color: #444; /* Slightly lighter for alternate items */
+.sales-prediction-container li:hover {
+    background: rgba(0, 212, 255, 0.03);
+    padding-left: 20px;
 }
 
-/* Section margins */
-.sales-prediction-container section {
-    margin-bottom: 30px;
-    border: 2px solid #444; /* Darker border to separate sections */
-    border-radius: 8px; /* Rounded corners for the sections */
-    padding: 20px;
-    background-color: #222; /* Dark background for sections */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); /* Darker shadow for sections */
-}
-
-/* Section titles inside each section */
-.sales-prediction-container section h3 {
-    margin-bottom: 15px;
-    color: #4caf50; /* Green for section titles */
-    font-size: 20px;
-}
-
-/* Responsive styling */
-@media (max-width: 600px) {
-    .sales-prediction-container {
-        padding: 15px;
-    }
-
-    .sales-prediction-container h2 {
-        font-size: 24px;
-    }
-
-    .sales-prediction-container h3 {
-        font-size: 18px;
-    }
-
-    .sales-prediction-container ul li {
-        font-size: 14px;
-    }
+.sales-prediction-container p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
